@@ -28,12 +28,27 @@ OUTPUT_PATH = "/output/entry.txt"
 MIN_CHARS = 1
 MAX_CHARS = 280
 
+# All 14 public scent notes the competition lists for this perfume.
+SCENT_NOTES = (
+    "orange", "mandarin", "bergamot", "orange blossom",
+    "Turkish rose", "jasmine", "ylang ylang", "mimosa",
+    "patchouli", "white musk", "vanilla", "vetiver", "tonka",
+    "opoponax",
+)
+
 
 def main() -> int:
     if not (MIN_CHARS <= len(RECIPE) <= MAX_CHARS):
         print(
             "ERROR: recipe is %d characters, outside the %d-%d gate"
             % (len(RECIPE), MIN_CHARS, MAX_CHARS),
+            file=sys.stderr,
+        )
+        return 1
+    missing = [note for note in SCENT_NOTES if note not in RECIPE]
+    if missing:
+        print(
+            "ERROR: recipe is missing scent note(s): %s" % ", ".join(missing),
             file=sys.stderr,
         )
         return 1
